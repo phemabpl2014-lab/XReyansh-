@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Spider-Hero player profile, progression, and suit preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Customizable public display callsign shown in Midtown multiplayer.",
+          "minLength": 3,
+          "maxLength": 18,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "hero": {
+          "type": "string",
+          "description": "Selected Spider-Hero character.",
+          "enum": ["peter", "miles"]
+        },
+        "suit": {
+          "type": "string",
+          "description": "Equipped Spider-Suit variant.",
+          "enum": [
+            "classic",
+            "symbiote",
+            "scarlet",
+            "noir",
+            "spider2099",
+            "mk4",
+            "antiock",
+            "bigtime",
+            "miles_classic",
+            "miles_2020"
+          ]
+        },
+        "xp": {
+          "type": "number",
+          "description": "Total earned experience points."
+        },
+        "level": {
+          "type": "number",
+          "description": "Current hero level derived from XP."
+        },
+        "totalScore": {
+          "type": "number",
+          "description": "Cumulative score across sessions."
+        },
+        "beaconsWon": {
+          "type": "number",
+          "description": "Shared Midtown Signal Alerts secured."
+        },
+        "bestTimeSec": {
+          "type": "number",
+          "description": "Best Skyline Express time trial seconds (or null)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "hero",
+        "suit",
+        "xp",
+        "level",
+        "totalScore",
+        "beaconsWon",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-isolated player profile and progression records."
+    }
+  }
+}
